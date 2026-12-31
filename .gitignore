@@ -1,0 +1,17 @@
+# 原视频和成片只保存在本机
+/source/*
+!/source/.gitkeep
+/output/*
+!/output/.gitkeep
+*.mp4
+*.mov
+*.mkv
+*.avi
+
+# 密钥和系统文件
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/

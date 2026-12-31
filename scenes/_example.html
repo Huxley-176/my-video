@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>动画示例</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #111827; }
+  body { display: grid; place-items: center; }
+  #title { margin: 0; color: #fff; font: 700 9vmin/1.2 "Microsoft YaHei", "PingFang SC", sans-serif; }
+</style>
+</head>
+<body>
+<h1 id="title">动画示例</h1>
+<script>
+  const title = document.getElementById('title');
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+
+  window.film = {
+    duration: 3,
+    ready: document.fonts.ready,
+    frame(t) {
+      const p = easeOut(clamp(t / 0.8));
+      title.style.opacity = p;
+      title.style.transform = `translateY(${(1 - p) * 12}vh)`;
+    },
+  };
+
+  // 直接在浏览器中打开时自动播放；在 OpenFilm 中由 OpenFilm 控制。
+  if (!window.filmHost) {
+    const start = performance.now();
+    const loop = () => {
+      film.frame(((performance.now() - start) / 1000) % film.duration);
+      requestAnimationFrame(loop);
+    };
+    Promise.resolve(film.ready).then(loop);
+  }
+</script>
+</body>
+</html>
